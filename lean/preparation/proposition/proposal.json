@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components.",
+      "id": "finite_graph_scope",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element of $W\\Pi_G$ is a partition of the vertex set into blocks $B$ that induce connected subgraphs, with an integer weight $w_B$ satisfying $0\\le w_B\\le |B|-1$ on each block.",
+      "id": "connected_weighted_partitions",
+      "lean_fragment": "      let WeightedBlock := Finset (Fin n) × Fin (n + 1)\n      let WeightedPartition := Finset WeightedBlock\n      let isValid : WeightedPartition → Prop := fun p =>\n        (∀ w ∈ p, w.2.val < w.1.card ∧ (G.induce (w.1 : Set (Fin n))).Connected) ∧\n        (∀ v : Fin n, ∃! w : WeightedBlock, w ∈ p ∧ v ∈ w.1)\n      let blocks : Finset WeightedBlock :=\n        (Finset.univ : Finset (Fin n)).powerset.product (Finset.univ : Finset (Fin (n + 1)))\n      let partitions := blocks.powerset.filter isValid",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order is refinement with a condition on weights. If an upper block $B$ is the union of $\\ell$ lower blocks $A_1,\\ldots,A_\\ell$, then its weight $v_B$ must satisfy\n$$\n0\\le v_B-\\sum_{i=1}^{\\ell} w_{A_i}\\le \\ell-1.\n$$",
+      "id": "weighted_refinement",
+      "lean_fragment": "      let refines : WeightedPartition → WeightedPartition → Prop := fun p q =>\n        (∀ a ∈ p, ∃ b ∈ q, a.1 ⊆ b.1) ∧\n        (∀ b ∈ q,\n          let subblocks := p.filter (fun a => a.1 ⊆ b.1)\n          let lowerWeight := subblocks.sum (fun a => a.2.val)\n          lowerWeight ≤ b.2.val ∧ b.2.val ≤ lowerWeight + (subblocks.card - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\hat{0}$ is the singleton partition with all weights zero",
+      "id": "bottom_partition",
+      "lean_fragment": "      let bottom : WeightedPartition :=\n        Finset.univ.image (fun v : Fin n => (({v} : Finset (Fin n)), (0 : Fin (n + 1))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal elements have the vertex sets of the connected components as their blocks, with all allowed choices of weights.",
+      "id": "maximal_partitions",
+      "lean_fragment": "      let maximalPartitions := partitions.filter\n        (fun p => ¬ ∃ q ∈ partitions, p ≠ q ∧ refines p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The incidence Möbius values are defined by $\\mu_P(x,x)=1$ and $\\mu_P(x,y)=-\\sum_{x\\le z<y}\\mu_P(x,z)$ when $x<y$.",
+      "id": "mobius_recurrence",
+      "lean_fragment": "      let mobius : WeightedPartition → ℤ :=\n        Nat.rec (motive := fun _ => WeightedPartition → ℤ)\n          (fun p => if p = bottom then 1 else 0)\n          (fun _ previous p =>\n            if p = bottom then 1\n            else -((partitions.filter (fun q => q ≠ p ∧ refines q p)).sum previous))\n          n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its weighted bond Möbius polynomial by\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)}\n  \\mu_{W\\Pi_G}(\\hat{0},\\pi)\\,t^{w(\\pi)},\n$$\nwhere $w(\\pi)$ is the sum of the block weights,",
+      "id": "mobius_polynomial",
+      "lean_fragment": "      let maximalPartitions := partitions.filter\n        (fun p => ¬ ∃ q ∈ partitions, p ≠ q ∧ refines p q)\n      let k := ((Finset.univ : Finset (Fin n)).filter\n        (fun v => ∀ u : Fin n, G.Reachable u v → v ≤ u)).card\n      let polynomial : Polynomial ℂ :=\n        (-1 : Polynomial ℂ) ^ (n - k) *\n          (maximalPartitions.sum fun p =>\n            Polynomial.C (mobius p : ℂ) * Polynomial.X ^ (p.sum fun w => w.2.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "González D’León and Wachs conjecture that $(-1)^{n-k}\\mu_G(t)$ is real-rooted. In other words, every complex zero of this polynomial is real.",
+      "id": "real_rootedness",
+      "lean_fragment": "        (-1 : Polynomial ℂ) ^ (n - k) *\n          (maximalPartitions.sum fun p =>\n            Polynomial.C (mobius p : ℂ) * Polynomial.X ^ (p.sum fun w => w.2.val))\n      ∀ z : ℂ, polynomial.eval z = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a228ce28af8e422f38a8783fc0af24c9cbe0036c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement enumerates connected weighted partitions of a finite vertex set, computes their bottom interval Möbius values, and asserts real rootedness of the sign adjusted polynomial formed from the maximal partitions. The graph may have any number of connected components.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs posed item one of Conjecture 4.13 in the first arXiv version of Weighted Bond Posets and a New Chromatic Symmetric Function. Page 27 records the finite checks and the results for complete graphs, paths, stars and cycles. The star case uses the binomial Eulerian result of James Haglund and Philip B. Zhang, as named in reference 27. The cycle case is attributed to work of N. Avila, S. A. Carrillo and Rafael S. González D’León.",
+      "motivation": "The conjecture asks whether the incidence Möbius data of every finite graph give a polynomial whose complex zeros are all real. An affirmative answer would extend the known cases and imply the corresponding gamma positivity conjecture by palindromicity and coefficient nonnegativity.",
+      "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components. Define its weighted bond Möbius polynomial by\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)}\n  \\mu_{W\\Pi_G}(\\hat{0},\\pi)\\,t^{w(\\pi)},\n$$\nwhere $w(\\pi)$ is the sum of the block weights, $\\hat{0}$ is the singleton partition with all weights zero, and $\\mu_{W\\Pi_G}$ is the incidence Möbius function. González D’León and Wachs conjecture that $(-1)^{n-k}\\mu_G(t)$ is real-rooted. In other words, every complex zero of this polynomial is real.",
+      "title": "Real-rootedness of weighted bond Möbius polynomials"
+    },
+    "zh": {
+      "contribution": "形式化命题枚举有限顶点集上各块诱导连通子图的带权划分，递推底区间的莫比乌斯值，再取极大元构造符号修正后的多项式，断言其每个复零点都是实数。顶点数和连通分量数均保留原题的范围。",
+      "credit": "Rafael S. González D’León 与 Michelle L. Wachs 在论文的 arXiv 第一版提出猜想 4.13 第 1 项。第 27 页记载计算核验，以及完全图、路图、星图和圈图情形。星图情形使用参考文献第 27 条中 James Haglund 与 Philip B. Zhang 的二项欧拉多项式结果。圈图情形引用 N. Avila、S. A. Carrillo 与 Rafael S. González D’León 的工作。",
+      "motivation": "猜想询问任意有限图的加权键偏序集所给出的关联莫比乌斯多项式是否只有实根。若成立，原文所述的回文性与符号修正后的系数非负性还可推出相应的伽马正性猜想。",
+      "statement": "设 $G$ 为任意有限简单图，有 $n$ 个顶点和 $k$ 个连通分量。定义它的加权键莫比乌斯多项式为\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)}\n  \\mu_{W\\Pi_G}(\\hat{0},\\pi)\\,t^{w(\\pi)}\n$$\n其中 $w(\\pi)$ 是各块的权重之和，$\\hat{0}$ 是各块均为单点且权重均为零的划分，$\\mu_{W\\Pi_G}$ 是该偏序集的关联莫比乌斯函数。González D’León 和 Wachs 猜想 $(-1)^{n-k}\\mu_G(t)$ 只有实根，即它的每个复零点都是实数。",
+      "title": "加权键偏序集的莫比乌斯多项式的实根性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032337-DE85-RealRootednessOfWeightedBondMobiusPolynomials",
+  "review_scope": {
+    "boundary_cases": "The empty graph and all edgeless graphs give the constant one. Isolated vertices are counted as separate components. The root quantifier also includes disconnected graphs and repeated zeros.",
+    "correspondence": {
+      "conclusion": "Every complex zero of the signed polynomial has zero imaginary part, with the sign taken from the vertex count minus the component count.",
+      "correspondence": "Relabelling transports a graph to the finite ordinal and preserves all weighted poset data. Strict refinement decreases the number of blocks from lower to upper, which makes the bounded iteration compute the incidence values at all valid partitions.",
+      "definitions": "Section 2 supplies weighted connected partitions, weighted refinement, the discrete bottom, the incidence Möbius recurrence, the maximal elements and the total weight polynomial.",
+      "hypotheses": "The input is any finite simple graph. The graph may be disconnected. Each valid weighted block has a connected induced graph and carries an integer in the source range.",
+      "reviewer": "site-review-EtckkiUUfxc8ze-fDkoB54n0jYiDMA9fzrmlmhjlWh0",
+      "scope": "The claim is the original first item. Component factorization makes the connected version equivalent. The subgraph difference and the complete graph equal color formula are separately stated questions.",
+      "source_statement": "Conjecture 4.13 item one of arXiv version one, on pages 26 and 27, asserts real rootedness of the sign adjusted Möbius polynomial for a graph with its given vertex and component counts."
+    },
+    "dependencies": "The target imports Mathlib and defines the weighted partition data internally. Its mathematical correspondence rests on the graph and poset definitions and Equation 2.1 in Section 2.",
+    "domains": "Vertices are a finite ordinal, block weights are represented by bounded natural numbers, Möbius values are integers and roots are tested over the complex numbers.",
+    "nonvacuity": "The discrete partition exists for every finite graph, and the component partition gives a maximal element. A single edge already gives the sign adjusted polynomial one plus the indeterminate.",
+    "preparer": "site-publication-a228ce28af8e422f38a8783fc0af24c9cbe0036c",
+    "reviewer": "site-review-EtckkiUUfxc8ze-fDkoB54n0jYiDMA9fzrmlmhjlWh0",
+    "source_sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3",
+    "target_digest": "fc3660ac84c4de037de2b4a065f751c985a64d56f5d64489a123693399d486c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "ArXiv version one, Conjecture 4.13, item 1, pages 26–27. Definitions are in Section 2, pages 8–10.",
+    "path": "README.md",
+    "prior_credit": "González D’León and Wachs posed the conjecture and report the computer checks and established component classes on page 27. The paper credits Haglund and Zhang for the binomial-Eulerian case and cites work of Avila, Carrillo, and González D’León for the cycle case. González D’León 和 Wachs 提出猜想，并在第 27 页记载计算机核验及已证的连通分量类型。原文将二项欧拉多项式的实根性归功于 Haglund 和 Zhang，将圈图情形归于 Avila、Carrillo 和 González D’León 的工作。",
+    "revision": "a228ce28af8e422f38a8783fc0af24c9cbe0036c",
+    "sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3"
+  },
+  "source_digest": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3",
+  "sources": {
+    "README.md": {
+      "sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let WeightedBlock := Finset (Fin n) × Fin (n + 1)\n      let WeightedPartition := Finset WeightedBlock\n      let isValid : WeightedPartition → Prop := fun p =>\n        (∀ w ∈ p, w.2.val < w.1.card ∧ (G.induce (w.1 : Set (Fin n))).Connected) ∧\n        (∀ v : Fin n, ∃! w : WeightedBlock, w ∈ p ∧ v ∈ w.1)\n      let blocks : Finset WeightedBlock :=\n        (Finset.univ : Finset (Fin n)).powerset.product (Finset.univ : Finset (Fin (n + 1)))\n      let partitions := blocks.powerset.filter isValid\n      let bottom : WeightedPartition :=\n        Finset.univ.image (fun v : Fin n => (({v} : Finset (Fin n)), (0 : Fin (n + 1))))\n      let refines : WeightedPartition → WeightedPartition → Prop := fun p q =>\n        (∀ a ∈ p, ∃ b ∈ q, a.1 ⊆ b.1) ∧\n        (∀ b ∈ q,\n          let subblocks := p.filter (fun a => a.1 ⊆ b.1)\n          let lowerWeight := subblocks.sum (fun a => a.2.val)\n          lowerWeight ≤ b.2.val ∧ b.2.val ≤ lowerWeight + (subblocks.card - 1))\n      -- One update of the bottom Möbius recurrence per possible rank.\n      let mobius : WeightedPartition → ℤ :=\n        Nat.rec (motive := fun _ => WeightedPartition → ℤ)\n          (fun p => if p = bottom then 1 else 0)\n          (fun _ previous p =>\n            if p = bottom then 1\n            else -((partitions.filter (fun q => q ≠ p ∧ refines q p)).sum previous))\n          n\n      let maximalPartitions := partitions.filter\n        (fun p => ¬ ∃ q ∈ partitions, p ≠ q ∧ refines p q)\n      let k := ((Finset.univ : Finset (Fin n)).filter\n        (fun v => ∀ u : Fin n, G.Reachable u v → v ≤ u)).card\n      let polynomial : Polynomial ℂ :=\n        (-1 : Polynomial ℂ) ^ (n - k) *\n          (maximalPartitions.sum fun p =>\n            Polynomial.C (mobius p : ℂ) * Polynomial.X ^ (p.sum fun w => w.2.val))\n      ∀ z : ℂ, polynomial.eval z = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "fc3660ac84c4de037de2b4a065f751c985a64d56f5d64489a123693399d486c9"
+  },
+  "target_id": "proposition"
+}

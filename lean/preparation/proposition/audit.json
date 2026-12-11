@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex set admits the empty graph, and isolated vertices count as connected components of size one.",
+      "clause": "finite_graph_scope",
+      "conclusion": "The same arbitrary graph supplies induced connectivity, the component count and the polynomial in the root condition.",
+      "definitions": "A finite vertex set of size n can be relabelled by Fin n, transporting the edges and all connected partitions.",
+      "dependencies": "The construction uses Mathlib finite sets and simple graphs, with classical decidability for the enumerations.",
+      "hypotheses": "The source starts with a finite graph. The quantifier includes disconnected graphs and makes no chordality assumption.",
+      "nonvacuity": "Finite simple graphs exist on every Fin n, and the relabelling argument admits every graph in the source domain.",
+      "quantifiers": "The outer binders range over every natural number of vertices and every simple graph on that finite vertex set.",
+      "scope_and_credit": "The graph scope comes from Section 2 and the heading of Conjecture 4.13 in González D’León and Wachs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty block fails the strict weight bound. A singleton has only weight zero, and the empty graph permits the empty partition.",
+      "clause": "connected_weighted_partitions",
+      "conclusion": "The filtered powerset enumerates precisely the weighted bond poset elements because every admissible weight is below n plus one.",
+      "definitions": "The blocks are vertex subsets carrying a natural weight. Exactly one weighted block contains each vertex.",
+      "dependencies": "Finite powersets, finite products, induced simple graphs and unique existence implement the source construction.",
+      "hypotheses": "The induced graph on each block must be connected, and the natural weight is strictly smaller than the block cardinality.",
+      "nonvacuity": "The discrete partition by zero weighted singletons satisfies unique coverage, connectivity and every block weight bound.",
+      "quantifiers": "Validity ranges over every weighted block in a candidate partition and over every vertex of the input graph.",
+      "scope_and_credit": "This definition is the connected block restriction of the weighted partition poset in Section 2 on pages 8 and 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty upper block has at least one lower block below it under refinement. With one such block the weights agree.",
+      "clause": "weighted_refinement",
+      "conclusion": "The two inequalities say that the upper weight exceeds the sum by an integer between zero and the number of lower blocks minus one.",
+      "definitions": "The selected subblocks are exactly the lower blocks contained in the given upper block, and their weights are summed.",
+      "dependencies": "The natural inequalities express the source difference bound without subtracting the lower weight. The cardinality subtraction has a positive left operand.",
+      "hypotheses": "Both arguments are valid partitions at every use in the target. Containment and unique coverage force each upper block to be the union of its selected lower blocks.",
+      "nonvacuity": "Every valid partition refines itself. Merging two blocks joined by an edge with the sum of their weights gives an allowed proper refinement.",
+      "quantifiers": "For each lower block the code asks for an upper containing block, then imposes the bound separately for each upper block.",
+      "scope_and_credit": "The direction is lower to upper as in the two bullets defining the weighted partition order on page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a graph with no vertices the image is empty, giving the lone partition and its own bottom interval.",
+      "clause": "bottom_partition",
+      "conclusion": "It refines every valid partition because lower weights sum to zero in each upper block and the remaining bound is the block weight limit.",
+      "definitions": "The image of the singleton construction is the bottom weighted partition used in every Möbius coefficient.",
+      "dependencies": "The construction uses the finite vertex universe and the weight bound from validity and refinement.",
+      "hypotheses": "Each vertex in a finite simple graph induces a connected singleton and has a valid block weight of zero.",
+      "nonvacuity": "The bottom exists for every graph, so the recurrence always has a valid base element in its domain.",
+      "quantifiers": "The image is formed from all vertices, assigning a singleton block and the same zero weight to each.",
+      "scope_and_credit": "The bottom agrees with the displayed minimum of the weighted bond poset in Section 2 on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex contributes a zero weighted block. In the empty graph the bottom is the unique maximal element.",
+      "clause": "maximal_partitions",
+      "conclusion": "Blocks joined by an edge can merge with their summed weight. When blocks already equal the components, a valid coarsening fixes the blocks and their weights.",
+      "definitions": "Maximality is absence of a strictly greater weighted partition in the weighted refinement order.",
+      "dependencies": "The characterization uses connectedness and the refinement weight bound and is independent of the Möbius recurrence.",
+      "hypotheses": "Each block is connected, so it lies within a component, and a component split among blocks has an edge between some two blocks.",
+      "nonvacuity": "The component partition with all block weights zero is a valid maximal element even when the graph is disconnected.",
+      "quantifiers": "The filter examines every valid weighted partition and tests for any distinct valid coarsening above it.",
+      "scope_and_credit": "The resulting index set is the set of maximal elements in the Section 2 definition on pages 9 and 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bottom always has value one, including at zero updates when the graph is empty. Every summand is indexed by a valid partition.",
+      "clause": "mobius_recurrence",
+      "conclusion": "By induction on n minus the block count, each value becomes correct once the update count reaches its rank. Every valid rank is at most n.",
+      "definitions": "A strict weighted predecessor has more blocks, since refinement with an unchanged underlying partition forces all block weights to agree.",
+      "dependencies": "The iteration uses integers for Möbius values and natural recursion for the bound. Equation 2.1 supplies the signed predecessor sum.",
+      "hypotheses": "The bottom is below every valid partition, and the predecessor filter implements the bottom inclusive lower interval with its upper endpoint excluded.",
+      "nonvacuity": "A graph with two adjacent vertices has proper coarsenings whose values involve the bottom term, so the nontrivial branch is exercised.",
+      "quantifiers": "For each valid partition other than the bottom, the summation ranges over all valid strict predecessors.",
+      "scope_and_credit": "The target needs the bottom interval values from Equation 2.1 in Section 2 because those are the coefficients in the original polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph of isolated vertices has n components and contributes the constant one. The empty graph uses the same constant and sign.",
+      "clause": "mobius_polynomial",
+      "conclusion": "The coefficient of each monomial is its integer bottom interval value cast into the complex numbers. The overall sign is negative one to the power n minus k.",
+      "definitions": "The cardinality of the reachability class minima counts components. The exponent of each monomial is the sum of all block weights.",
+      "dependencies": "The polynomial construction combines the maximality filter, the bottom recursion and the order on vertex labels.",
+      "hypotheses": "Reachability for an undirected simple graph is an equivalence relation, and every class has a unique least label in Fin n.",
+      "nonvacuity": "Proposition 2.4 gives degree n minus k for nonempty graphs. The empty case directly has the nonzero polynomial one.",
+      "quantifiers": "The sum ranges over all weighted maximal partitions, so distinct admissible weightings of any fixed block structure each contribute.",
+      "scope_and_credit": "The unsigned sum comes from Section 2, and the global sign is the one explicitly stated in item one of Conjecture 4.13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero constant has no roots. Repeated roots and roots of graphs with several components are included by the same quantifier.",
+      "clause": "real_rootedness",
+      "conclusion": "Every complex root must have imaginary part zero. The proposition has the affirmative direction of item one.",
+      "definitions": "A complex number is real precisely when its imaginary part is zero. Polynomial evaluation expresses the zero condition.",
+      "dependencies": "The root clause uses complex polynomial evaluation and the imaginary part in Mathlib, with no extra hypothesis about the graph.",
+      "hypotheses": "The antecedent is equality to zero for the sign adjusted weighted bond Möbius polynomial of the same graph.",
+      "nonvacuity": "For a single edge the adjusted polynomial is one plus the indeterminate and the root at negative one satisfies the antecedent.",
+      "quantifiers": "For every graph and every complex number, the implication is checked at that complex number.",
+      "scope_and_credit": "The source is Conjecture 4.13 item one by González D’León and Wachs. The neighboring item concerns a difference with a subgraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee90113d986f1d8f35feb20890a836ef86b7116a17377f1c2a66f8553dccb5de",
+  "repository": "lean4human/L4H-20261211-032337-DE85-RealRootednessOfWeightedBondMobiusPolynomials",
+  "reviewer_operation": "site-review-EtckkiUUfxc8ze-fDkoB54n0jYiDMA9fzrmlmhjlWh0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The heading on page 26 and item one on page 27 give the full graph quantifier, sign and assertion of real rootedness. Section 2 fixes the connected weighted partitions, weighted refinement, bottom, maximal elements, incidence recurrence and total weight polynomial. Each is anchored to the frozen manuscript and Lean file. The complex zero formulation preserves the original direction. The paper gives computation through seven vertices for connected graphs and lists proved component classes, so those results leave the unrestricted first item open in the fixed source.",
+  "source_digest": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3",
+  "target_id": "proposition"
+}

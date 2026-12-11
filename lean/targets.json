@@ -24,6 +24,30 @@
           "value": "猜想询问任意有限图的加权键偏序集的关联莫比乌斯数据是否都产生仅有实根的多项式。肯定答案将把完全图、路图、星图和圈图的实根性推广到所有图，并与原文确立的回文性及系数正性一起推出伽马正性。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph and all edgeless graphs give the constant one. Isolated vertices are counted as separate components. The root quantifier also includes disconnected graphs and repeated zeros.",
+        "correspondence": {
+          "conclusion": "Every complex zero of the signed polynomial has zero imaginary part, with the sign taken from the vertex count minus the component count.",
+          "correspondence": "Relabelling transports a graph to the finite ordinal and preserves all weighted poset data. Strict refinement decreases the number of blocks from lower to upper, which makes the bounded iteration compute the incidence values at all valid partitions.",
+          "definitions": "Section 2 supplies weighted connected partitions, weighted refinement, the discrete bottom, the incidence Möbius recurrence, the maximal elements and the total weight polynomial.",
+          "hypotheses": "The input is any finite simple graph. The graph may be disconnected. Each valid weighted block has a connected induced graph and carries an integer in the source range.",
+          "reviewer": "site-review-EtckkiUUfxc8ze-fDkoB54n0jYiDMA9fzrmlmhjlWh0",
+          "scope": "The claim is the original first item. Component factorization makes the connected version equivalent. The subgraph difference and the complete graph equal color formula are separately stated questions.",
+          "source_statement": "Conjecture 4.13 item one of arXiv version one, on pages 26 and 27, asserts real rootedness of the sign adjusted Möbius polynomial for a graph with its given vertex and component counts."
+        },
+        "dependencies": "The target imports Mathlib and defines the weighted partition data internally. Its mathematical correspondence rests on the graph and poset definitions and Equation 2.1 in Section 2.",
+        "domains": "Vertices are a finite ordinal, block weights are represented by bounded natural numbers, Möbius values are integers and roots are tested over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "1fe7605ba6eeb2927a3290859f7c0cd6b885dcde81d41abae2b5688e55e5345f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee90113d986f1d8f35feb20890a836ef86b7116a17377f1c2a66f8553dccb5de"
+        },
+        "nonvacuity": "The discrete partition exists for every finite graph, and the component partition gives a maximal element. A single edge already gives the sign adjusted polynomial one plus the indeterminate.",
+        "preparer": "site-publication-a228ce28af8e422f38a8783fc0af24c9cbe0036c",
+        "reviewer": "site-review-EtckkiUUfxc8ze-fDkoB54n0jYiDMA9fzrmlmhjlWh0",
+        "source_sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3",
+        "target_digest": "fc3660ac84c4de037de2b4a065f751c985a64d56f5d64489a123693399d486c9"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "a228ce28af8e422f38a8783fc0af24c9cbe0036c",
         "sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc3660ac84c4de037de2b4a065f751c985a64d56f5d64489a123693399d486c9"
     }
   }

@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032337-DE85-RealRootednessOfWeightedBondMobiusPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components. Define its weighted bond Möbius polynomial by\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)}\n  \\mu_{W\\Pi_G}(\\hat{0},\\pi)\\,t^{w(\\pi)},\n$$\nwhere $w(\\pi)$ is the sum of the block weights, $\\hat{0}$ is the singleton partition with all weights zero, and $\\mu_{W\\Pi_G}$ is the incidence Möbius function. González D’León and Wachs conjecture that $(-1)^{n-k}\\mu_G(t)$ is real-rooted. In other words, every complex zero of this polynomial is real.",
+          "title": "Real-rootedness of weighted bond Möbius polynomials",
+          "value": "The conjecture asks whether the incidence Möbius data of the weighted bond poset yield a real-rooted polynomial for every finite graph. It would extend the real-rootedness already known for complete graphs, paths, stars, and cycles, and imply gamma positivity through the palindromicity and coefficient positivity established in the source."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意有限简单图，有 $n$ 个顶点和 $k$ 个连通分量。定义它的加权键莫比乌斯多项式为\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)}\n  \\mu_{W\\Pi_G}(\\hat{0},\\pi)\\,t^{w(\\pi)}\n$$\n其中 $w(\\pi)$ 是各块的权重之和，$\\hat{0}$ 是各块均为单点且权重均为零的划分，$\\mu_{W\\Pi_G}$ 是该偏序集的关联莫比乌斯函数。González D’León 和 Wachs 猜想 $(-1)^{n-k}\\mu_G(t)$ 只有实根，即它的每个复零点都是实数。",
+          "title": "加权键偏序集的莫比乌斯多项式的实根性",
+          "value": "猜想询问任意有限图的加权键偏序集的关联莫比乌斯数据是否都产生仅有实根的多项式。肯定答案将把完全图、路图、星图和圈图的实根性推广到所有图，并与原文确立的回文性及系数正性一起推出伽马正性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "ArXiv version one, Conjecture 4.13, item 1, pages 26–27. Definitions are in Section 2, pages 8–10.",
+        "path": "README.md",
+        "prior_credit": "González D’León and Wachs posed the conjecture and report the computer checks and established component classes on page 27. The paper credits Haglund and Zhang for the binomial-Eulerian case and cites work of Avila, Carrillo, and González D’León for the cycle case. González D’León 和 Wachs 提出猜想，并在第 27 页记载计算机核验及已证的连通分量类型。原文将二项欧拉多项式的实根性归功于 Haglund 和 Zhang，将圈图情形归于 Avila、Carrillo 和 González D’León 的工作。",
+        "revision": "a228ce28af8e422f38a8783fc0af24c9cbe0036c",
+        "sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3"
+      },
+      "state": "preparing",
+      "target_digest": "fc3660ac84c4de037de2b4a065f751c985a64d56f5d64489a123693399d486c9"
+    }
+  }
 }

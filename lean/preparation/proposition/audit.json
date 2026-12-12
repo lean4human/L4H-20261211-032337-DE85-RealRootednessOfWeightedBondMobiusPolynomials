@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex type is included and contributes a degree zero polynomial with value one.",
+      "clause": "finite_graph_scope",
+      "conclusion": "For each input graph the statement is about its own signed weighted bond polynomial.",
+      "definitions": "The finite initial segment represents any finite vertex set of the given cardinality.",
+      "dependencies": "Relabeling transports adjacency and every block, preserving weights and the component count.",
+      "hypotheses": "SimpleGraph supplies undirected adjacency without loops. The conjecture allows disconnected graphs.",
+      "nonvacuity": "Graphs with edges are included, such as the two-vertex graph with one edge.",
+      "quantifiers": "Every natural vertex count and every simple graph on that vertex type are quantified.",
+      "scope_and_credit": "González D’León and Wachs set these graph parameters in the heading immediately before item 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons must have weight zero. For the empty vertex set the empty partition is the only valid one.",
+      "clause": "connected_weighted_partitions",
+      "conclusion": "The filtered finite family contains exactly the connected weighted partitions of the vertex set.",
+      "definitions": "Weights are natural values bounded strictly by block size and induced connectedness supplies the bond condition.",
+      "dependencies": "The finite powerset and the finite weight type enumerate all admissible blocks and all combinations of blocks.",
+      "hypotheses": "The strict weight bound excludes empty blocks, while unique coverage excludes overlaps and duplicate underlying blocks.",
+      "nonvacuity": "The singleton partition exists for every graph, independently of its edge set.",
+      "quantifiers": "Every candidate weighted block is checked and each vertex belongs to exactly one chosen block.",
+      "scope_and_credit": "Weighted partitions and the induced weighted bond subposet are defined on pages 8 and 9 of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one lower block the upper weight is forced to agree. Zero lower blocks never occur for a valid upper block.",
+      "clause": "weighted_refinement",
+      "conclusion": "The upper weight is between the lower weight sum and that sum plus the lower block count minus one, inclusively.",
+      "definitions": "The lower blocks contained in a fixed upper block have a weight sum and a count determined by the filter.",
+      "dependencies": "This form of the inequalities uses only natural addition and avoids truncating the upper weight minus the lower sum.",
+      "hypotheses": "Validity of both partitions gives disjoint coverage, so each upper block is the union of a nonempty family of lower blocks.",
+      "nonvacuity": "Every valid partition refines itself and the singleton partition refines every valid partition.",
+      "quantifiers": "Each lower block must be contained in an upper block and the weight test applies to every upper block.",
+      "scope_and_credit": "The underlying refinement and both weight bounds are the two conditions from section 2 on pages 8 and 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no vertices the image is empty and remains the minimum of the one-element poset.",
+      "clause": "bottom_partition",
+      "conclusion": "Under each block the lower weight sum is zero and the number of singletons is its size, so the bottom lies below it.",
+      "definitions": "The image of the vertex set under the weighted singleton construction is the source minimum.",
+      "dependencies": "The argument uses induced connectedness of singletons, unique coverage and the block weight bounds.",
+      "hypotheses": "A singleton induces a connected graph and each vertex belongs to exactly the singleton attached to it.",
+      "nonvacuity": "The minimum is a valid input to the incidence function for every graph in the statement.",
+      "quantifiers": "One singleton with weight zero is supplied for each vertex of the finite graph.",
+      "scope_and_credit": "The authors give the all-zero weighted singleton partition as the minimum on page 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph has only singleton components, so its bottom is maximal. The empty partition is maximal in the empty graph.",
+      "clause": "maximal_partitions",
+      "conclusion": "When the blocks are the components, a coarsening preserves their blocks and the one-block weight condition fixes each weight.",
+      "definitions": "A partition is maximal precisely when its underlying blocks are the connected components.",
+      "dependencies": "The upper partition in the filter is valid, and transitive reachability keeps every connected block within one component.",
+      "hypotheses": "Any partition splitting a component has two blocks joined by an edge, and these can merge with the sum of their weights.",
+      "nonvacuity": "For a component of size larger than one, each allowed component weight gives a distinct maximal choice.",
+      "quantifiers": "Each valid partition is tested for a distinct valid partition above it under weighted refinement.",
+      "scope_and_credit": "Page 9 identifies the maximal elements as all admissible weightings of the component partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero vertices only the bottom is present, and the initialization supplies its correct value without any updates.",
+      "clause": "mobius_recurrence",
+      "conclusion": "Every rank is at most the vertex count. By induction on rank, each value stabilizes after at most that many updates.",
+      "definitions": "The integers produced by the recurrence are the incidence values for intervals with the singleton bottom.",
+      "dependencies": "The update depends on a finite sum over exactly the valid predecessors and uses the previous iteration at each predecessor.",
+      "hypotheses": "Strict refinement must reduce the block count because unchanged blocks force unchanged weights.",
+      "nonvacuity": "On the one-edge graph both maximal partitions have the bottom as their only strict predecessor and therefore have value minus one.",
+      "quantifiers": "The update sums over all strict predecessors of a valid partition and assigns one to the bottom at every stage.",
+      "scope_and_credit": "Equation 2.1 defines the incidence recurrence on intervals. The target evaluates all its bottom intervals used in the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no vertices or with only isolated vertices the contribution is one, with exponent zero and sign one.",
+      "clause": "mobius_polynomial",
+      "conclusion": "The code multiplies the sum by negative one to the vertex count minus component count power, with coefficients embedded into the complex numbers.",
+      "definitions": "The summand uses the bottom incidence value as coefficient and the total of all block weights as the exponent.",
+      "dependencies": "An explicit standard integer cast feeds the complex polynomial coefficient constructor. It preserves the incidence coefficient.",
+      "hypotheses": "The count of minimal vertices in reachable classes is the component count, which is at most the vertex count.",
+      "nonvacuity": "For the one-edge graph the two maximal weights give constant and linear terms, so the polynomial is nonconstant.",
+      "quantifiers": "The polynomial sum runs over every maximal weighted partition, counting each choice once.",
+      "scope_and_credit": "Section 2 defines the unsigned sum and Conjecture 4.13 item 1 applies the sign. Proposition 2.2 explains the component product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant polynomial of value one has no roots, so the assertion covers the empty and edgeless graphs.",
+      "clause": "real_rootedness",
+      "conclusion": "The implication expresses the asserted real-rootedness of the polynomial in the positive proof direction.",
+      "definitions": "For a complex number, belonging to the real axis is exactly having imaginary part zero.",
+      "dependencies": "The factor is a nonzero sign, and complex evaluation of the integer coefficients is through their standard embedding.",
+      "hypotheses": "The root premise uses the signed Möbius sum of the same graph with no special graph-class restriction.",
+      "nonvacuity": "For the one-edge graph the root at negative one makes the root premise attainable.",
+      "quantifiers": "Every complex number is considered for each input graph and the conclusion applies whenever its polynomial evaluation is zero.",
+      "scope_and_credit": "The conclusion is item 1 on page 27. The later report of known graph classes records partial results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3eae760ff2b5d61ed4a82aecebe6917e453ef242ea129f048d0acdfce0d62e2e",
+  "repository": "lean4human/L4H-20261211-032337-DE85-RealRootednessOfWeightedBondMobiusPolynomials",
+  "reviewer_operation": "site-review-AlgIWdzpQ_pVAw0WuQgHE8_-S9G5id3k-wQFGK8L9TQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript incorporates the definitions on pages 8 through 10 of the first arXiv version and states the full graph quantifier and real-rootedness assertion of Conjecture 4.13 item 1. The eight paired passages cover the graph domain, valid connected weighted partitions, refinement, bottom, maximal elements, Möbius recurrence, signed sum, and the complex-root condition. The separately numbered difference assertion and the equal-color specialization question have their own publication coordinates. The explicit integer-to-complex coefficient cast repairs the original type mismatch and preserves the sum and root condition.",
+  "source_digest": "0c5d11cc024f4241dbfa9c2e3d8891e14c0ffabcbab4e20059993ac38e76f85a",
+  "target_id": "proposition"
+}

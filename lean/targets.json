@@ -24,6 +24,30 @@
           "value": "猜想询问任意有限图的加权键偏序集的关联莫比乌斯数据是否都产生仅有实根的多项式。肯定答案将把完全图、路图、星图和圈图的实根性推广到所有图，并与原文确立的回文性及系数正性一起推出伽马正性。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph gives the single empty partition and polynomial one. Edgeless graphs also yield one. Disconnected graphs keep every component and all component weight choices in the maximal sum.",
+        "correspondence": {
+          "conclusion": "The conclusion requires every complex root of the signed polynomial to have imaginary part zero. The polynomial uses the sum of block weights as each monomial exponent.",
+          "correspondence": "Unique membership gives a vertex partition. Strict refinement increases rank, so the bounded recurrence computes the actual incidence values. A minimal vertex in each reachable class counts the components. The explicit integer cast gives the required complex coefficient.",
+          "definitions": "Section 2 gives connected weighted partitions, the refinement order, the singleton minimum, the component-supported maximal elements, the incidence recurrence and the sum indexed by maximal partitions.",
+          "hypotheses": "The Lean graph is finite and simple by construction. Relabeling the finite vertex set preserves induced connectedness, refinements, weights, the incidence values and the component count.",
+          "reviewer": "site-review-AlgIWdzpQ_pVAw0WuQgHE8_-S9G5id3k-wQFGK8L9TQ",
+          "scope": "The authors’ first item has the quantifier over single graphs. Their second item separately asks about a difference for a graph and a subgraph with the same vertex and component counts.",
+          "source_statement": "Conjecture 4.13 item 1 in the fixed first arXiv version, pages 26 and 27, asks for real-rootedness of the signed weighted bond Möbius polynomial of every finite graph."
+        },
+        "dependencies": "The target uses Mathlib finite sets, graph connectivity and reachability, natural number recursion, integer cast, and complex polynomials. Definitions and original attribution appear in section 2 and Conjecture 4.13 of the cited paper.",
+        "domains": "Vertex sets are represented by finite initial segments, weights by bounded natural numbers, incidence values by integers and polynomial evaluations by complex numbers.",
+        "evidence": {
+          "audit_sha256": "3d4b2273acffe5b0df48d95508fd37561534ed4711f90eb2267fe91d8789b063",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3eae760ff2b5d61ed4a82aecebe6917e453ef242ea129f048d0acdfce0d62e2e"
+        },
+        "nonvacuity": "On a graph consisting of one edge the signed polynomial is one plus the indeterminate, with a genuine complex zero at negative one. Proposition 2.4 gives the degree of the source polynomial for graphs with vertices.",
+        "preparer": "site-publication-8a9a0ed536ce47a787be391679884859819cbd71",
+        "reviewer": "site-review-AlgIWdzpQ_pVAw0WuQgHE8_-S9G5id3k-wQFGK8L9TQ",
+        "source_sha256": "0c5d11cc024f4241dbfa9c2e3d8891e14c0ffabcbab4e20059993ac38e76f85a",
+        "target_digest": "9731135e5a470b551cf254a6ff8418815bd1494c4d2932869ec5a523ecba3836"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "8a9a0ed536ce47a787be391679884859819cbd71",
         "sha256": "0c5d11cc024f4241dbfa9c2e3d8891e14c0ffabcbab4e20059993ac38e76f85a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9731135e5a470b551cf254a6ff8418815bd1494c4d2932869ec5a523ecba3836"
     }
   }

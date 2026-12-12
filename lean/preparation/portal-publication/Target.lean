@@ -35,5 +35,5 @@ def wishpool_target_prop : Prop := by
       let polynomial : Polynomial ℂ :=
         (-1 : Polynomial ℂ) ^ (n - k) *
           (maximalPartitions.sum fun p =>
-            Polynomial.C (mobius p : ℂ) * Polynomial.X ^ (p.sum fun w => w.2.val))
+            Polynomial.C (Int.cast (mobius p) : ℂ) * Polynomial.X ^ (p.sum fun w => w.2.val))
       ∀ z : ℂ, polynomial.eval z = 0 → z.im = 0

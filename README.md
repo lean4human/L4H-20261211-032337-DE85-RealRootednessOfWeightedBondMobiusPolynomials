@@ -21,6 +21,25 @@ $$
 $$
 The maximal elements have the vertex sets of the connected components as their blocks, with all allowed choices of weights. The incidence Möbius values are defined by $\mu_P(x,x)=1$ and $\mu_P(x,y)=-\sum_{x\le z<y}\mu_P(x,z)$ when $x<y$. The graph may be disconnected.
 
+## Source attribution
+
+Authors: Rafael S. González D’León, Michelle L. Wachs
+
+Location: ArXiv version one, Conjecture 4.13, item 1, pages 26–27. Definitions are in Section 2, pages 8–10.
+
+González D’León and Wachs posed the conjecture and report the computer checks and established component classes on page 27. The paper credits Haglund and Zhang for the binomial-Eulerian case and cites work of Avila, Carrillo, and González D’León for the cycle case. González D’León 和 Wachs 提出猜想，并在第 27 页记载计算机核验及已证的连通分量类型。原文将二项欧拉多项式的实根性归功于 Haglund 和 Zhang，将圈图情形归于 Avila、Carrillo 和 González D’León 的工作。
+
+Previous manuscript commit: `a228ce28af8e422f38a8783fc0af24c9cbe0036c`
+
+## 中文题面
+
+设 $G$ 为任意有限简单图，有 $n$ 个顶点和 $k$ 个连通分量。定义它的加权键莫比乌斯多项式为
+$$
+\mu_G(t)=\sum_{\pi\in\operatorname{Max}(W\Pi_G)}
+  \mu_{W\Pi_G}(\hat{0},\pi)\,t^{w(\pi)}
+$$
+其中 $w(\pi)$ 是各块的权重之和，$\hat{0}$ 是各块均为单点且权重均为零的划分，$\mu_{W\Pi_G}$ 是该偏序集的关联莫比乌斯函数。González D’León 和 Wachs 猜想 $(-1)^{n-k}\mu_G(t)$ 只有实根，即它的每个复零点都是实数。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

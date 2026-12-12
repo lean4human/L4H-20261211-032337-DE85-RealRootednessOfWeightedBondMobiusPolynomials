@@ -32,11 +32,11 @@
         "locator": "ArXiv version one, Conjecture 4.13, item 1, pages 26–27. Definitions are in Section 2, pages 8–10.",
         "path": "README.md",
         "prior_credit": "González D’León and Wachs posed the conjecture and report the computer checks and established component classes on page 27. The paper credits Haglund and Zhang for the binomial-Eulerian case and cites work of Avila, Carrillo, and González D’León for the cycle case. González D’León 和 Wachs 提出猜想，并在第 27 页记载计算机核验及已证的连通分量类型。原文将二项欧拉多项式的实根性归功于 Haglund 和 Zhang，将圈图情形归于 Avila、Carrillo 和 González D’León 的工作。",
-        "revision": "a228ce28af8e422f38a8783fc0af24c9cbe0036c",
-        "sha256": "b12a0afe19edbc1de912a827416d325450c3557ee007174453ac7ee0304c59a3"
+        "revision": "8a9a0ed536ce47a787be391679884859819cbd71",
+        "sha256": "0c5d11cc024f4241dbfa9c2e3d8891e14c0ffabcbab4e20059993ac38e76f85a"
       },
       "state": "preparing",
-      "target_digest": "fc3660ac84c4de037de2b4a065f751c985a64d56f5d64489a123693399d486c9"
+      "target_digest": "9731135e5a470b551cf254a6ff8418815bd1494c4d2932869ec5a523ecba3836"
     }
   }
 }
